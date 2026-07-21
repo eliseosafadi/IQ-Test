@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IQ-Test – 15 Aufgaben</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    <!-- Startbildschirm -->
+    <section id="screen-start" class="screen active">
+      <div class="card">
+        <h1>IQ-Test</h1>
+        <p class="subtitle">15 Aufgaben · ca. 20 Minuten · Auswertung nach psychometrischem Standard</p>
+
+        <div class="info-block">
+          <h2>So funktioniert der Test</h2>
+          <ul>
+            <li><strong>15 Aufgaben</strong> aus fünf Bereichen, die in echten IQ-Tests (z.&nbsp;B. Raven-Matrizen, Wechsler-Skalen) verwendet werden: Matrizen, Zahlenreihen, Analogien, logisches Schließen und räumliches Denken.</li>
+            <li>Die Aufgaben werden <strong>schwieriger</strong>, je weiter du kommst. Es ist normal, nicht alle lösen zu können.</li>
+            <li>Du hast insgesamt <strong>20 Minuten</strong>. Danach wird automatisch ausgewertet.</li>
+            <li>Es geht nur <strong>vorwärts</strong> – wähle eine Antwort und bestätige sie. Zurückblättern ist wie bei echten Testverfahren nicht möglich.</li>
+          </ul>
+        </div>
+
+        <div class="info-block">
+          <h2>Auswertung</h2>
+          <p>Die Auswertung folgt der Methodik professioneller Tests: Jede Aufgabe hat einen kalibrierten Schwierigkeitsparameter (Rasch-Modell der Item-Response-Theorie). Aus deinem Antwortmuster wird deine Fähigkeit geschätzt (EAP-Schätzer) und als <strong>Abweichungs-IQ</strong> mit Mittelwert&nbsp;100 und Standardabweichung&nbsp;15 ausgegeben – inklusive Konfidenzintervall und Prozentrang.</p>
+        </div>
+
+        <div class="disclaimer">
+          <strong>Wichtiger Hinweis:</strong> Ein Kurztest mit 15 Aufgaben kann einen professionell durchgeführten, normierten IQ-Test (z.&nbsp;B. WAIS-IV bei einem Psychologen) nicht ersetzen. Das Ergebnis ist eine Schätzung mit erheblicher Messunsicherheit (±&nbsp;ca. 10 Punkte) und dient der Orientierung.
+        </div>
+
+        <button id="btn-start" class="btn btn-primary">Test starten</button>
+      </div>
+    </section>
+
+    <!-- Testbildschirm -->
+    <section id="screen-test" class="screen">
+      <div class="card">
+        <div class="test-header">
+          <div class="progress-wrap">
+            <div class="progress-bar"><div id="progress-fill"></div></div>
+            <span id="progress-text">Aufgabe 1 / 15</span>
+          </div>
+          <div id="timer" class="timer">20:00</div>
+        </div>
+
+        <div id="category-chip" class="chip"></div>
+        <h2 id="question-prompt" class="prompt"></h2>
+        <div id="stimulus" class="stimulus"></div>
+        <div id="options" class="options"></div>
+
+        <div class="test-actions">
+          <button id="btn-skip" class="btn btn-secondary">Überspringen</button>
+          <button id="btn-next" class="btn btn-primary" disabled>Weiter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ergebnisbildschirm -->
+    <section id="screen-result" class="screen">
+      <div class="card">
+        <h1>Dein Ergebnis</h1>
+
+        <div class="result-main">
+          <div class="iq-value" id="result-iq">–</div>
+          <div class="iq-label">Geschätzter IQ</div>
+          <div class="iq-ci" id="result-ci"></div>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-box">
+            <div class="result-box-value" id="result-percentile">–</div>
+            <div class="result-box-label">Prozentrang</div>
+          </div>
+          <div class="result-box">
+            <div class="result-box-value" id="result-raw">–</div>
+            <div class="result-box-label">Richtige Antworten</div>
+          </div>
+          <div class="result-box">
+            <div class="result-box-value" id="result-time">–</div>
+            <div class="result-box-label">Benötigte Zeit</div>
+          </div>
+        </div>
+
+        <p id="result-interpretation" class="interpretation"></p>
+
+        <h2>Ergebnis nach Bereich</h2>
+        <div id="result-categories" class="categories"></div>
+
+        <h2>Antwortübersicht</h2>
+        <div id="result-review" class="review"></div>
+
+        <div class="disclaimer">
+          <strong>Einordnung:</strong> Diese Schätzung basiert auf 15 Aufgaben und einem angenommenen Bevölkerungs­modell (IQ-Skala: Mittelwert 100, Standardabweichung 15). Sie ist kein klinisch valider Befund. Für eine verlässliche Diagnostik ist ein normierter Test unter standardisierten Bedingungen erforderlich.
+        </div>
+
+        <button id="btn-restart" class="btn btn-primary">Test wiederholen</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="scoring.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
